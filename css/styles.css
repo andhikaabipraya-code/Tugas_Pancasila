@@ -436,7 +436,9 @@ header::before {
   color: var(--text-light);
 }
 
-.showcase__content .btn {
+.showcase__content .href-showcase {
+  display: block;
+  text-align: center;
   width: 100%;
   margin-top: 2rem;
   padding: 1.5rem;
@@ -448,6 +450,21 @@ header::before {
   background-repeat: no-repeat;
   border-radius: 5px;
 }
+
+/* .href-showcase {
+  width: 100%;
+  margin-top: 20rem;
+  padding: 0.75rem 1.5rem;
+  outline: none;
+  border: none;
+  font-size: 1rem;
+  white-space: nowrap;
+  color: var(--white);
+  background-color: var(--primary-color);
+  border-radius: 5rem;
+  transition: 0.3s;
+  cursor: pointer;
+} */
 
 .banner__container {
   display: grid;
