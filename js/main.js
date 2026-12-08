@@ -75,6 +75,20 @@ ScrollReveal().reveal(".discover__card", {
   interval: 500,
 });
 
+ScrollReveal().reveal(".client__container .section__header", {
+  ...scrollRevealOption,
+});
+
+ScrollReveal().reveal(".client__container .section__description", {
+  ...scrollRevealOption,
+  delay: 300,
+});
+
+ScrollReveal().reveal(".client__container .swiper", {
+  ...scrollRevealOption,
+  delay: 600,
+});
+
 const swiper = new Swiper(".swiper", {
   slidesPerView: 1,
   spaceBetween: 20,
