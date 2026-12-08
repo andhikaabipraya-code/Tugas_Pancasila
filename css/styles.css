@@ -237,19 +237,20 @@ header::before {
   background-color: var(--extra-light);
 }
 
-.header__btns a {
+.header__btns a:not(.btn) {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 48px;
   height: 48px;
+  flex-shrink: 0;
   font-size: 1.5rem;
   color: var(--primary-color);
   background-color: var(--white);
   border-radius: 100%;
 }
 
-.header__btns a:hover {
+.header__btns a:not(.btn):hover {
   color: var(--white);
   background-color: var(--primary-color-dark);
 }
