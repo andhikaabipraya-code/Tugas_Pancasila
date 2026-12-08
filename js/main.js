@@ -1,16 +1,15 @@
-
 const menuBtn = document.getElementById("menu-btn");
 const navLinks = document.getElementById("nav-links");
 const menuBtnIcon = menuBtn.querySelector("i");
 
-menuBtn.addEventListener("click", (e) => {
+menuBtn.addEventListener("click", () => {
   navLinks.classList.toggle("open");
 
   const isOpen = navLinks.classList.contains("open");
   menuBtnIcon.setAttribute("class", isOpen ? "ri-close-line" : "ri-menu-line");
 });
 
-navLinks.addEventListener("click", (e) => {
+navLinks.addEventListener("click", () => {
   navLinks.classList.remove("open");
   menuBtnIcon.setAttribute("class", "ri-menu-line");
 });
@@ -77,27 +76,17 @@ ScrollReveal().reveal(".discover__card", {
 });
 
 const swiper = new Swiper(".swiper", {
-  slidesPerView: 3,
+  slidesPerView: 1,
   spaceBetween: 20,
-  loop: true,
+  grabCursor: true,
+  breakpoints: {
+    640: {
+      slidesPerView: 2,
+      spaceBetween: 20,
+    },
+    1024: {
+      slidesPerView: 3,
+      spaceBetween: 25,
+    },
+  },
 });
-
-// Background slideshow header
-// const header = document.querySelector("header");
-
-// const backgrounds = [
-//   "assets/bg1.jpeg",
-//   "assets/bg2.jpeg",
-//   "assets/bg3.jpeg",
-// ];
-
-// let currentBackground = 0;
-
-// setInterval(() => {
-//   currentBackground = (currentBackground + 1) % backgrounds.length;
-
-//   header.style.setProperty(
-//     "--header-bg",
-//     `url("${backgrounds[currentBackground]}")`
-//   );
-// }, 4000);
