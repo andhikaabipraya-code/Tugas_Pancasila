@@ -126,14 +126,17 @@ nav {
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 2rem;
+  padding: 1.5rem 1.25rem 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.15rem;
   background-color: var(--primary-color);
-  transition: transform 0.4s ease;
+  border-bottom-left-radius: 1.5rem;
+  border-bottom-right-radius: 1.5rem;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.35s ease;
   z-index: -1;
 }
 
@@ -142,13 +145,24 @@ nav {
 }
 
 .nav__links a {
+  font-size: 0.95rem;
   font-weight: 600;
+  letter-spacing: 0.5px;
   color: var(--white);
   white-space: nowrap;
 }
 
 .nav__links a:hover {
-  color: var(--text-dark);
+  color: var(--extra-light);
+}
+
+.nav__links li:last-child a {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.65rem 1.5rem;
+  background-color: var(--white);
+  color: var(--primary-color-dark);
+  border-radius: 5rem;
 }
 
 .nav__btns {
@@ -684,8 +698,11 @@ footer {
     position: static;
     width: fit-content;
     padding: 0;
+    gap: 2rem;
     flex-direction: row;
     background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
     transform: none !important;
   }
 
