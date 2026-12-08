@@ -447,28 +447,36 @@ header::before {
 .swiper {
   margin-top: 3rem;
   width: 100%;
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
+
+.swiper-wrapper {
+  display: flex;
+  align-items: stretch;
 }
 
 .swiper-slide {
-  width: 100%;
+  height: auto;
+  box-sizing: border-box;
 }
 
 .client__card {
   padding: 6px;
   background-color: var(--extra-light);
   border-radius: 1.2rem;
-  transition: 0.3s;
+  transition: background-color 0.3s ease;
   height: 100%;
-}
-
-.client__card:hover {
-  background-color: var(--primary-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .client__content {
   padding: 1.25rem;
   background-color: var(--white);
   border-radius: calc(1.2rem - 6px);
+  flex: 1;
 }
 
 .client__content p {
@@ -495,22 +503,44 @@ header::before {
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-dark);
-  transition: 0.3s;
-}
-
-.client__card:hover h4 {
-  color: var(--white);
+  transition: color 0.3s ease;
 }
 
 .client__details h5 {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-light);
-  transition: 0.3s;
+  transition: color 0.3s ease;
 }
 
-.client__card:hover h5 {
-  color: var(--extra-light);
+/* Efek hijau saat hover hanya di perangkat dengan mouse (desktop/laptop) */
+@media (hover: hover) {
+  .client__card:hover {
+    background-color: var(--primary-color);
+  }
+
+  .client__card:hover h4 {
+    color: var(--white);
+  }
+
+  .client__card:hover h5 {
+    color: var(--extra-light);
+  }
+}
+
+/* Efek hijau otomatis mengikuti kartu yang sedang aktif saat digulir di HP */
+@media (max-width: 639px) {
+  .swiper-slide-active .client__card {
+    background-color: var(--primary-color);
+  }
+
+  .swiper-slide-active .client__card h4 {
+    color: var(--white);
+  }
+
+  .swiper-slide-active .client__card h5 {
+    color: var(--extra-light);
+  }
 }
 
 /* =========================
